@@ -114,6 +114,15 @@ a{color:inherit;text-decoration:none}
 .stamp svg{width:16px}
 .door.done .stamp{display:inline-flex;animation:stampin .55s cubic-bezier(.2,1.6,.3,1) both}
 @keyframes stampin{from{opacity:0;scale:2.4}}
+.rec{position:absolute!important;top:13%;left:9%;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;font-family:Kanit;font-weight:800;font-size:14px;color:#2a1700;background:linear-gradient(180deg,#fff0b3,#f3b42f);box-shadow:0 3px 0 #9a6608,0 0 18px #f6c45577;transform:translateZ(70px) rotate(-10deg);animation:recbob 2.6s ease-in-out infinite}
+.rec .stars{display:inline-flex;gap:1px}
+.rec svg{width:20px;color:#b45309;filter:drop-shadow(0 0 2px #fff)}
+.rec.r3{background:linear-gradient(180deg,#fff6cc,#ffc93c 55%,#f59e0b);box-shadow:0 3px 0 #9a6608,0 0 26px #ffd54acc}
+.rec.r3 svg{animation:twinkle 1.6s ease-in-out infinite}
+.rec.r3 svg:nth-child(2){animation-delay:.25s}.rec.r3 svg:nth-child(3){animation-delay:.5s}
+@keyframes twinkle{50%{transform:scale(1.35) rotate(15deg);color:#fff}}
+@keyframes recbob{50%{translate:0 -4px}}
+.door:has(.r3) .frame{border-color:#ffd54a}
 .door.pick{--lz:34px}
 .door.pick .frame{box-shadow:inset 0 0 0 7px #050a1caa,0 0 0 4px #fff,0 0 90px var(--c)}
 .door.chosen .frame{animation:chosen 1s ease-in-out infinite}
@@ -295,12 +304,12 @@ body.cc :is(a,button,.splash),body.cc :is(a,button,.splash) *{cursor:var(--curh)
 {
 /* ===== แก้ไขห้องบทเรียนตรงนี้ ===== url: ใส่ลิงก์ artifact ของแต่ละเกม (เว้นว่าง = ห้องกำลังเตรียม) */
 const ROOMS = [
-  {name:'จิตพอเพียงต้านทุจริต', grade:'ป.6', topic:'การป้องกันการทุจริต · โมเดล STRONG', c:'#ff8a5c', ic:'shield', url:'https://claude.ai/artifact/PpHvM4q9oVA5N4unp3XXBZ'},
-  {name:'เมืองศิลปินน้อย', grade:'ป.3', topic:'วาดภาพด้วยโปรแกรม Paint', c:'#ff6fae', ic:'brush', url:'https://claude.ai/artifact/Rr6QyYJLPQzPEqS17hcj11'},
-  {name:'เรือนเพาะชำมหัศจรรย์', grade:'ป.6', topic:'ประโยชน์ของการขยายพันธุ์พืช', c:'#5fe08a', ic:'sprout', url:'https://claude.ai/artifact/61k9K6ri4f5YPPzhYmkPZg'},
-  {name:'สถานีดาวพิทักษ์', grade:'ม.1', topic:'ใช้เทคโนโลยีสารสนเทศอย่างปลอดภัย', c:'#a68bff', ic:'planet', url:'https://claude.ai/artifact/JbzCUD9CQehNgygdu15smE'},
-  {name:'เมืองไบต์ซิตี้', grade:'ม.2', topic:'ระบบคอมพิวเตอร์', c:'#56d8ff', ic:'chip', url:'https://marcrush-web.github.io/bestm2n3/'},
-  {name:'เมืองเกาะกลางสายน้ำ', grade:'ป.5', topic:'ประวัติศาสตร์ อยุธยาตอนต้น', c:'#ffc857', ic:'temple', url:'https://claude.ai/artifact/1kpq4AEpxKDqH4qSfQk9PC'}
+  {name:'เมืองศิลปินน้อย', grade:'ป.3', topic:'วาดภาพด้วยโปรแกรม Paint', c:'#ff6fae', ic:'brush', rec:3, url:'https://claude.ai/artifact/Rr6QyYJLPQzPEqS17hcj11'},
+  {name:'เมืองเกาะกลางสายน้ำ', grade:'ป.5', topic:'ประวัติศาสตร์ อยุธยาตอนต้น', c:'#ffc857', ic:'temple', rec:2, url:'https://claude.ai/artifact/1kpq4AEpxKDqH4qSfQk9PC'},
+  {name:'จิตพอเพียงต้านทุจริต', grade:'ป.6', topic:'การป้องกันการทุจริต · โมเดล STRONG', c:'#ff8a5c', ic:'shield', rec:1, url:'https://claude.ai/artifact/PpHvM4q9oVA5N4unp3XXBZ'},
+  {name:'เรือนเพาะชำมหัศจรรย์', grade:'ป.6', topic:'ประโยชน์ของการขยายพันธุ์พืช', c:'#5fe08a', ic:'sprout', rec:2, url:'https://claude.ai/artifact/61k9K6ri4f5YPPzhYmkPZg'},
+  {name:'สถานีดาวพิทักษ์', grade:'ม.1', topic:'ใช้เทคโนโลยีสารสนเทศอย่างปลอดภัย', c:'#a68bff', ic:'planet', rec:1, url:'https://claude.ai/artifact/JbzCUD9CQehNgygdu15smE'},
+  {name:'เมืองไบต์ซิตี้', grade:'ม.2', topic:'ระบบคอมพิวเตอร์', c:'#56d8ff', ic:'chip', rec:3, url:'https://marcrush-web.github.io/bestm2n3/'}
 ];
 const SLIDE_MS = 11000, IDLE_MS = 60000;
 
@@ -440,7 +449,7 @@ document.addEventListener('visibilitychange', ()=>{ if(!AC) return; document.hid
 
 /* ================= ห้องนิทรรศการ ================= */
 $('rooms').innerHTML = ROOMS.map((r,n)=>{
-  const inner = `<span class="frame"><span class="vortex"></span></span><span class="stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ผ่านแล้ว</span><span class="orb">${svg(r.ic)}</span><span class="lv"><span>ระดับ ${r.grade}</span></span><h3>${r.name}</h3><p>${r.topic}</p><span class="enter"><span>${r.url ? 'เข้าเล่น '+arrow : lock+' กำลังเตรียมห้อง'}</span></span>`;
+  const inner = `<span class="frame"><span class="vortex"></span></span>${r.rec ? `<span class="rec r${r.rec}"><span class="stars">${'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2L4.5 13.5h6L9.5 22l9-11.5h-6z"/></svg>'.repeat(r.rec)}</span></span>` : ''}<span class="stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ผ่านแล้ว</span><span class="orb">${svg(r.ic)}</span><span class="lv"><span>ระดับ ${r.grade}</span></span><h3>${r.name}</h3><p>${r.topic}</p><span class="enter"><span>${r.url ? 'เข้าเล่น '+arrow : lock+' กำลังเตรียมห้อง'}</span></span>`;
   const st = `style="--c:${r.c};--n:${n}"`;
   return r.url ? `<a class="door" ${st} href="${r.url}" target="_blank" rel="noopener" data-n="${n}">${inner}</a>`
                : `<button class="door soon" ${st} data-n="${n}">${inner}</button>`;
@@ -601,8 +610,8 @@ function frame(){
 /* ================= ตัวนับ / ด่านที่ผ่าน / ต้อนรับกลับ / สุ่มด่าน / ปุ่มลัด ================= */
 const dk = (()=>{ const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); })();
 let played = new Set(), count = 0, away = null, wbT, rolling = false;
-try{ played = new Set(JSON.parse(store?.getItem('expo-played') || '[]')); count = +(store?.getItem('expo-count-' + dk) || 0); }catch(_){}
-function save(){ try{ store?.setItem('expo-played', JSON.stringify([...played])); store?.setItem('expo-count-' + dk, String(count)); }catch(_){} }
+try{ played = new Set(JSON.parse(store?.getItem('expo-played-v2') || '[]')); count = +(store?.getItem('expo-count-' + dk) || 0); }catch(_){}
+function save(){ try{ store?.setItem('expo-played-v2', JSON.stringify([...played])); store?.setItem('expo-count-' + dk, String(count)); }catch(_){} }
 function renderPlayed(){ document.querySelectorAll('.door').forEach(d=>d.classList.toggle('done', played.has(+d.dataset.n))); $('prog').textContent = 'ผ่านแล้ว ' + played.size + '/' + ROOMS.length; }
 function renderCount(bump){ $('cn').textContent = count; if(bump){ const c = $('cnt'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); } }
 function enterRoom(n){ count++; played.add(n); away = n; save(); renderCount(true); setTimeout(renderPlayed, 700); }
